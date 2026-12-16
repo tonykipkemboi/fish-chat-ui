@@ -44,7 +44,7 @@ soundfile==0.14.0
 starlette==1.10.0
 sympy==1.14.0
 tokenizers==0.23.3
-torch==2.11.0+cpu
+torch==2.13.0
 tqdm==4.70.1
 transformers==5.19.0
 truststore==0.10.5
