@@ -1,0 +1,21 @@
+[Unit]
+Description=Fish Realtime1-Mini private chat
+After=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+WorkingDirectory=%h/projects/fish-chat
+EnvironmentFile=%h/projects/fish-chat/.env
+Environment=HF_HUB_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1 FISH_ATD_FORCE_SDPA=1 TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
+Environment=PYTHONPATH=%h/projects/fish-chat/cuda-lib LD_LIBRARY_PATH=%h/projects/fish-chat/lib HF_HOME=%h/projects/fish-chat/.hf
+ExecStart=%h/projects/fish-chat/venv/bin/python -u server.py
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=20
+LimitCORE=0
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,23 @@
+use_default_settings:
+  engines:
+    keep_only: [yahoo, brave]
+general:
+  instance_name: Fish local search
+  debug: false
+  enable_metrics: false
+search:
+  autocomplete: ""
+  safe_search: 1
+  formats: [html, json]
+server:
+  secret_key: "__LOCAL_SECRET__"
+  image_proxy: false
+  limiter: false
+outgoing:
+  request_timeout: 4.0
+  max_request_timeout: 5.0
+engines:
+  - name: yahoo
+    disabled: false
+  - name: brave
+    disabled: false

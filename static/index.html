@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Fish Talk" />
+    <meta name="application-name" content="Fish Talk" />
+    <title>Fish Talk</title>
+    <link rel="icon" href="/static/mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/static/touch-icon.png" />
+    <link rel="preload" href="/static/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/orb.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+      <defs>
+        <symbol id="mic" viewBox="0 0 24 24">
+          <rect x="9" y="2.5" width="6" height="12" rx="3" />
+          <path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5M9 21.5h6" />
+        </symbol>
+        <symbol id="micOff" viewBox="0 0 24 24">
+          <path
+            d="m3 3 18 18M9 9v2.5a3 3 0 0 0 4.9 2.3M15 10V5.5a3 3 0 0 0-5.9-.8M5.5 10.5v1A6.5 6.5 0 0 0 16.6 16M18.5 10.5v1q0 .8-.2 1.6M12 18v3.5M9 21.5h6"
+          />
+        </symbol>
+        <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7" /></symbol>
+        <symbol id="sound" viewBox="0 0 24 24">
+          <path d="M11 4 5.8 9H2.5v6h3.3l5.2 5zM15 8.5a5 5 0 0 1 0 7M18.5 5a10 10 0 0 1 0 14" />
+        </symbol>
+        <symbol id="mute" viewBox="0 0 24 24">
+          <path d="M11 4 5.8 9H2.5v6h3.3l5.2 5zM16 10l5 5m-5 0 5-5" />
+        </symbol>
+        <symbol id="stop" viewBox="0 0 24 24">
+          <rect x="5.5" y="5.5" width="13" height="13" rx="2.2" fill="currentColor" stroke="none" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+        <symbol id="wave" viewBox="0 0 24 24">
+          <path d="M3 10v4M7.5 6v12M12 3v18M16.5 8v8M21 10v4" stroke-width="2.3" />
+        </symbol>
+        <symbol id="sliders" viewBox="0 0 24 24">
+          <path d="M3 7h3m5 0h10M3 17h10m5 0h3" />
+          <circle cx="8.5" cy="7" r="2.5" />
+          <circle cx="15.5" cy="17" r="2.5" />
+        </symbol>
+        <symbol id="new" viewBox="0 0 24 24">
+          <path
+            d="M12.5 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6.5M9 15l1-4L18 3a2.1 2.1 0 0 1 3 3l-8 8z"
+          />
+        </symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+        <symbol id="play" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M6 4a1.5 1.5 0 0 1 2.2-1.3L21 10.8a1.4 1.4 0 0 1 0 2.4L8.2 21.3A1.5 1.5 0 0 1 6 20Z"
+          />
+        </symbol>
+        <symbol id="callend" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M1.5 12c3.2-7 17.8-7 21 0 1 2.2 0 3-1 3.3l-3.6.9c-1 .2-1.8-.6-2-1.5l-.4-2.2c-2-1-5-1-7 0l-.4 2.2c-.2.9-1 1.7-2 1.5l-3.6-.9c-1-.3-2-1.1-1-3.3Z"
+          />
+        </symbol>
+        <symbol id="chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16M5 13l7 7 7-7" /></symbol>
+        <symbol id="globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4.1" ry="9.5" />
+          <path d="M2.5 12h19" />
+        </symbol>
+        <symbol id="upload" viewBox="0 0 24 24">
+          <path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <header>
+        <img class="brand" src="/static/mark.svg" alt="" />
+        <h1>Fish Talk</h1>
+        <span class="slash" aria-hidden="true"></span><span class="model">Realtime1 Mini</span>
+        <button class="icon" id="speaker" aria-label="Mute replies" title="Mute replies">
+          <svg><use href="#sound" /></svg>
+        </button>
+        <button class="icon" id="settings" aria-label="Settings" title="Settings">
+          <svg><use href="#sliders" /></svg>
+        </button>
+        <button class="icon" id="fresh" aria-label="New chat" title="New chat">
+          <svg><use href="#new" /></svg>
+        </button>
+      </header>
+      <div class="stage">
+        <div id="hero">
+          <button id="orb" aria-label="Start voice chat">
+            <canvas width="840" height="840" aria-hidden="true"></canvas>
+          </button>
+          <div id="hint">
+            <h2><button id="headline" disabled>Connecting…</button></h2>
+            <p id="caption">Checking your DGX Spark…</p>
+            <div id="choices">
+              <button id="voiceLink" title="Voice settings" hidden>
+                <svg><use href="#wave" /></svg><span></span><svg><use href="#chevron" /></svg>
+              </button>
+              <label id="languageLink" hidden>
+                <svg><use href="#globe" /></svg>
+                <span id="languageLabel"></span>
+                <svg><use href="#chevron" /></svg>
+                <select id="language" aria-label="Reply language"></select>
+              </label>
+            </div>
+          </div>
+          <progress id="progress" max="72.4" value="0" hidden></progress>
+        </div>
+        <div id="thread" role="log" aria-label="Conversation" aria-live="polite" tabindex="0"></div>
+        <button id="latest" aria-label="Follow latest reply" hidden>
+          <svg><use href="#down" /></svg>Latest
+        </button>
+      </div>
+      <section id="bottom">
+        <div id="alert" role="status" hidden></div>
+        <div id="composer">
+          <input type="file" accept="audio/*,.m4a,.wav,.mp3,.ogg" id="file" hidden />
+          <button type="button" id="attach" class="icon" aria-label="Upload audio" title="Upload audio">
+            <svg><use href="#upload" /></svg>
+          </button>
+          <button type="button" id="send" class="primary" aria-label="Start voice chat">
+            <svg><use href="#wave" /></svg>
+          </button>
+          <button
+            type="button"
+            id="record"
+            class="icon"
+            aria-label="Record voice message"
+            title="Record voice message"
+          >
+            <svg><use href="#mic" /></svg>
+          </button>
+        </div>
+        <div id="controls" hidden>
+          <button
+            type="button"
+            class="primary"
+            id="micMute"
+            aria-label="Mute microphone"
+            aria-pressed="false"
+            hidden
+          >
+            <svg aria-hidden="true"><use href="#mic" /></svg>
+          </button>
+          <button class="icon" id="cancel" aria-label="Cancel recording">
+            <svg><use href="#close" /></svg>
+          </button>
+          <div class="levels" aria-hidden="true"></div>
+          <span id="activity">Listening</span>
+          <button class="primary" id="finish" aria-label="Send recording">
+            <svg><use href="#up" /></svg>
+          </button>
+        </div>
+        <div id="credit">
+          <i></i><span id="status">Connecting</span>
+          <span id="searchStatus" hidden></span>
+          <span class="divider"></span>Built with Fish Audio
+        </div>
+      </section>
+    </main>
+    <dialog id="panel" aria-labelledby="settingsTitle">
+      <div class="row">
+        <h2 id="settingsTitle" tabindex="-1" autofocus>Settings</h2>
+        <button id="dismiss" class="icon" aria-label="Close settings">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="settingsBody">
+        <label class="setting"><span>Speak replies</span><input id="speech" type="checkbox" checked /></label>
+        <div class="setting" id="searchSetting" hidden>
+          <div>
+            <label for="autoSearch">
+              <span id="searchTitle">Automatic web search</span>
+              <small id="searchHelp">Sends queries to Yahoo and Brave.</small>
+            </label>
+            <button id="tavilyOpen" type="button" aria-haspopup="dialog" hidden>
+              <span>Connect Tavily</span><svg aria-hidden="true"><use href="#chevron" /></svg>
+            </button>
+          </div>
+          <input
+            id="autoSearch"
+            type="checkbox"
+            checked
+            aria-labelledby="searchTitle"
+            aria-describedby="searchHelp"
+          />
+        </div>
+        <div class="voices" id="languageSetting" hidden>
+          <label for="languageMenu" id="languageTitle">Reply language</label>
+          <select id="languageMenu" aria-describedby="languageHelp"></select>
+          <small id="languageHelp"
+            >Auto follows your speech. Choose a language to set a matching voice. Accuracy varies.</small
+          >
+        </div>
+        <div class="voices">
+          <label for="voice">Voice</label>
+          <div class="row">
+            <select id="voice" aria-describedby="engine" disabled>
+              <option value="">Loading…</option>
+            </select>
+            <button type="button" id="preview" disabled>
+              <svg aria-hidden="true"><use href="#play" /></svg><span>Preview</span>
+            </button>
+          </div>
+          <small id="engine"></small>
+          <small id="voiceHint" role="status" hidden></small>
+        </div>
+        <label class="setting"
+          ><span>Extended thinking<small>Allows more time for complex questions.</small></span
+          ><input id="reason" type="checkbox"
+        /></label>
+        <label class="instructions" for="prompt">Instructions for Fish</label>
+        <textarea id="prompt" rows="5" maxlength="1500" placeholder="How should Fish respond?">Be warm, quick-witted, and a little whimsical. Give clear, thoughtful answers in my language. Keep it brief, banter when it fits, and be earnest when it matters.</textarea>
+        <p id="details"></p>
+        <p>Your audio stays on your devices. A new chat clears this conversation.</p>
+      </div>
+      <button class="solid" id="done">Done</button>
+    </dialog>
+    <dialog id="tavilyPanel" aria-labelledby="tavilyHeading">
+      <div class="row">
+        <h2 id="tavilyHeading">Connect Tavily</h2>
+        <button id="closeTavily" class="icon" aria-label="Close Tavily settings">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="tavilyEditor">
+        <p id="tavilyHelp">
+          Fish saves your key on the DGX for your Tailscale account. Automatic search sends queries to Tavily.
+        </p>
+        <label for="tavilyKey">Tavily API key or remote MCP link</label>
+        <input
+          id="tavilyKey"
+          type="password"
+          maxlength="1024"
+          autocomplete="off"
+          autocapitalize="none"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="go"
+          aria-describedby="tavilyHelp tavilyMessage"
+        />
+        <button id="saveTavily" class="solid" disabled>Verify and connect</button>
+        <button id="disconnectTavily" hidden>Disconnect Tavily</button>
+      </div>
+      <div id="tavilyConfirm" hidden>
+        <p>Remove your account’s key from this DGX? Automatic search will use Yahoo and Brave again.</p>
+        <div class="row">
+          <button id="keepTavily">Cancel</button>
+          <button id="confirmDisconnect" class="solid">Disconnect</button>
+        </div>
+      </div>
+      <p id="tavilyMessage" role="alert" hidden></p>
+    </dialog>
+    <dialog id="sourcePanel" aria-labelledby="sourceHeading">
+      <div class="row">
+        <h2 id="sourceHeading">Web sources</h2>
+        <button id="closeSources" class="icon" aria-label="Close sources">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <small id="sourceProvider" hidden></small>
+      <p id="sourceQuery"></p>
+      <div id="sourceList"></div>
+    </dialog>
+    <dialog id="clear">
+      <h2>Start a new chat?</h2>
+      <p>This will clear the conversation and audio from this session.</p>
+      <div class="row">
+        <button id="keep">Cancel</button><button class="solid" id="confirm">New chat</button>
+      </div>
+    </dialog>
+  </body>
+</html>

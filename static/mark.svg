@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" fill="white">
+  <title>Fish</title>
+  <path d="M1 7c6 1 11 4 15 9l-3.5 4L16 24c-4 5-9 8-15 9l4.5-13z"/>
+  <path fill-rule="evenodd" d="M11 20C18 11 24 6.5 32 6.5c6 0 12 5.5 15 12.5-4.5 8-11 13.5-19 13.5-6 0-11.5-3.5-17-12.5ZM38 14a2.35 2.35 0 1 0 0 4.7 2.35 2.35 0 0 0 0-4.7Z"/>
+  <path d="M16 22c7-1 11-9 14-13-1 8-6 13-14 13Z" fill="black"/>
+</svg>
